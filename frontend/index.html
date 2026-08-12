@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskBoard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="board">
+        <div class="column" id="TODO">
+            <h2>TODO</h2>
+            <div class="tasks" data-status="TODO"></div>
+        </div>
+        <div class="column" id="IN_PROGRESS">
+            <h2>IN PROGRESS</h2>
+            <div class="tasks" data-status="IN_PROGRESS"></div>
+        </div>
+        <div class="column" id="DONE">
+            <h2>DONE</h2>
+            <div class="tasks" data-status="DONE"></div>
+        </div>
+    </div>
+    <button onclick="createTask()">+ Добавить задачу</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
