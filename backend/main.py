@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 import asyncio
 from database import init_db, get_tasks_db, post_task_db, get_task_db_by_id, del_task_db_by_id, upd_task_db
 from models import TaskCreate, TaskUpdate, TaskResponse
@@ -30,9 +31,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 async def root():
-    return {"message": "TaskBoard API is running"}
+    # return {'message": "TaskBoard API is running go to '}
+    return 'TaskBoard API is running go <a href="http://127.0.0.1:8000/docs">to docs page</a>'
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
