@@ -44,5 +44,16 @@ async function createTask() {
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({title: title, status: "TODO"})
     })
-    
+}
+
+async function deleteTask(taskId) {
+
+    const response = await fetch(`${API}/tasks/${taskId}`, {
+        method: "DELETE",
+    })
+
+    if (!response.ok) {
+        console.log("Задача не найдена")
+        return
+    }
 }
