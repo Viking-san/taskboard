@@ -25,6 +25,12 @@ async function loadTasks() {
         const card = document.createElement("div")
         card.className = "card"
         card.textContent = task.title
+
+        // Кнопка удаления task'и
+        const deleteBtn = document.createElement("button")
+        deleteBtn.textContent = "X"
+        deleteBtn.onclick = () => deleteTask(task.id)
+        card.appendChild(deleteBtn)
         
         // Положить карточку в колонку
         column.appendChild(card)
@@ -47,7 +53,6 @@ async function createTask() {
 }
 
 async function deleteTask(taskId) {
-
     const response = await fetch(`${API}/tasks/${taskId}`, {
         method: "DELETE",
     })
