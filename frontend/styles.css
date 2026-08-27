@@ -1,3 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: #292929;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Три колонки в ряд */
+.board {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+/* Одна колонка */
+.column {
+    background: #a4c8f8;
+    border-radius: 8px;
+    padding: 12px;
+    width: 300px;
+}
+
+.column h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Зона для карточек */
 .tasks {
-    min-height: 100px;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Карточка задачи */
+.card {
+    background: white;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: grab;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+/* Кнопка удаления */
+.card button {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+}
+
+.card button:hover {
+    color: #e53e3e;
+}
+
+/* Кнопка добавить задачу */
+button.add {
+    margin-top: 16px;
+    padding: 10px 20px;
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button.add:hover {
+    background: #3a5ce5;
 }
